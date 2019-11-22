@@ -8,17 +8,15 @@ These are the installation guides for installing the RVMI software for robot con
 1. [Setup workspace](#setup-workspace)
 1. [[User guides]]
 
-# Fresh install
-If you just formatted you computer, you can configure your machine with the following steps or by using the pre-made [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/fresh_install_kinetic.sh)  (only for kinetic at the moment).
-
-Note, if you want to use SSH to download repositories you need first to:  
+# Fresh ROS install
+If you want to use SSH to download repositories you need first to:  
 [Create a new SSH key](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/)  
 [Adding an SSH Key to your github account](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/)  
 
-Install [ROS](http://wiki.ros.org/).
+If you just formatted you computer, you can configure your machine by using the pre-made [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/fresh_install.sh) , which selects automatically the right distro for you.
 
-Install *catkin_tools* (for the handy *catkin build* command instead of *catkin_make*) and wstool (to initialize the workspace with rosinstall):
-> sudo apt-get install python-wstool python-catkin-tools
+After the installation, source ROS (this line should be added also to your bash configuration ~/.bashrc):
+> source /opt/ros/$ROS_DISTRO/setup.bash
 
 # Setup workspace
 
@@ -27,8 +25,6 @@ The guide below assumes that you have ROS configured as explained above and you 
 Since the packages to sync are several, we manage the workspace with rosinstall files, to ensure easy installation, and simple way update to the latest version. 
 
 Some of the repositories are private in the [RVMI github](github.com/RVMI). To gain access to the repositories, contact Bjarne Grossmann (bjarne@m-tech.aau.dk) or Francesco Rovida (francesco@m-tech.aau.dk).
-
-The following steps are also collected in a [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/rvmi_workspace_setup.sh).
 
 First, create and download repositories:
 > cd ~
@@ -41,15 +37,17 @@ You can merge the arm_motion_base.rosinstall with different configurations (have
 * *vision.rosinstall*: realsense camera driver, vision packages and skills
 * *skiros_examples.rosinstall*: skiros plus skills examples
 
-You can do this with the RVMI bash command that will be available after catkin has been built (see below).
+You can do this with the RVMI bash command that will be available after catkin has been built (see below). 
 
-Install the dependencies:
-> rosdep install --from-paths src --ignore-src --rosdistro=kinetic -y
+# Install dependencies
 
-Build the workspace:
+First, install the standard ROS dependencies and build the workspace:
+> rosdep install --from-paths src --ignore-src --rosdistro=$ROS_DISTRO -y
 > catkin build
 
-Source the workspace (this line should be added also to your bash configuration ~/.bashrc):
+Afterward, to install additional dependencies you can run this [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/install_dependencies.sh).
+
+Finally, source the workspace (this line should be added also to your bash configuration ~/.bashrc):
 > source ~/rvmi_ws/devel/setup.bash
 
 In case _package_ is still missing, try to search for it and install it manually:
