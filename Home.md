@@ -42,7 +42,7 @@ You can do this with the RVMI bash command that will be available after catkin h
 # Install dependencies
 
 First, install the standard ROS dependencies and build the workspace:
-> rosdep install --from-paths src --ignore-src --rosdistro=$ROS_DISTRO -y
+> rosdep install --from-paths src --ignore-src --rosdistro=$ROS_DISTRO -y  
 > catkin build
 
 Afterward, to install additional dependencies you can run this [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/install_dependencies.sh).
