@@ -16,7 +16,9 @@ If you want to use SSH to download repositories you need first to:
 If you just formatted you computer, you can configure your machine by using the pre-made [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/fresh_install.sh) , which selects automatically the right distro for you.
 
 After the installation, source ROS (this line should be added also to your bash configuration ~/.bashrc):
-> source /opt/ros/$ROS_DISTRO/setup.bash
+> source /opt/ros/<ROS_DISTRO>/setup.bash
+
+Here <ROS_DISTRO> must be replaced with the installed one (e.g. melodic).
 
 # Setup workspace
 
