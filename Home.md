@@ -29,7 +29,7 @@ Since the packages to sync are several, we manage the workspace with rosinstall 
 Some of the repositories are private in the [RVMI github](github.com/RVMI). To gain access to the repositories, contact Bjarne Grossmann (bjarne@m-tech.aau.dk) or Francesco Rovida (francesco@m-tech.aau.dk).
 
 First, create and download repositories:
-> cd ~
+> cd ~  
 > mkdir -p rvmi_ws/src && cd rvmi_ws  
 > wstool init src https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/config/arm_motion_base.rosinstall
 
