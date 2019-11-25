@@ -60,5 +60,11 @@ In case _package_ is still missing, try to search for it and install it manually
 
 You can use a shortcuts for updating from the repositories, building the workspace, etc. These command are only available after you compiled successfully you catkin workspace and sourced the setup.bash. The available commands are:
 * rvmi u/update <rosinstall_file> - does git pull on all repositories using the specified rosinstall 
-* rvmi l/launch main.launch - launch the main rvmi launch file (rvmi_launch/launch/main.launch)
+* rvmi l/launch <launch_file> - roslaunch from rvmi_launch/launch folder 
+* rvmi L/LAUNCH <launch_file> - launch from rvmi_launch/launch folder using [rosmon](https://github.com/xqms/rosmon) 
 
+### Example of robot simulation launch
+Type the following commands in 3 different terminals:
+* rvmi l core.launch
+* rvmi L robot.launch
+* rvmi L simulation.launch
