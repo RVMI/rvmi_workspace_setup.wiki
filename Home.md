@@ -13,7 +13,7 @@ If you want to use SSH to download repositories you need first to:
 [Create a new SSH key](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/)  
 [Adding an SSH Key to your github account](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/)  
 
-If you just formatted you computer, you can configure your machine by using the pre-made [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/fresh_install.sh) , which selects automatically the right distro for you.
+If you just formatted you computer, you can configure your machine by using the pre-made [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/fresh_install.sh) , which selects automatically the right distro for you or install ROS manually by following the instructions [here](http://wiki.ros.org/).
 
 After the installation, source ROS (this line should be added also to your bash configuration ~/.bashrc):
 > source /opt/ros/<ROS_DISTRO>/setup.bash
@@ -47,15 +47,27 @@ First, install the standard ROS dependencies and build the workspace:
 > rosdep install --from-paths src --ignore-src --rosdistro=$ROS_DISTRO -y  
 > catkin build
 
-Afterward, to install additional dependencies you can run this [script](https://raw.githubusercontent.com/RVMI/rvmi_workspace_setup/master/scripts/install_dependencies.sh).
-
-Finally, source the workspace (this line should be added also to your bash configuration ~/.bashrc):
+Source the workspace (this line should be added also to your bash configuration ~/.bashrc):
 > source ~/rvmi_ws/devel/setup.bash
+
+and install additional dependencies:
+
+> rosrun rvmi_workspace_setup install_dependencies.sh
 
 In case _package_ is still missing, try to search for it and install it manually:
 > apt-cache search ros-kinetic-_package_  
 > sudo apt-get install ros-kinetic-_package_
 
+### Running with python3
+
+If you need to run with python3 while sourcing the devel space, you can use a virtual environment to make sure that the correct python version is used:
+```sh
+sudo apt-get install python3-venv
+python3 -m venv ~/env --system-site-packages 
+source ~/env/bin/activate
+```
+
+The line `source ~/env/bin/activate` can be added to your ~/.bashrc so it will automatically be done when opening a new terminal. 
 ### Bash commands
 
 You can use a shortcuts for updating from the repositories, building the workspace, etc. These command are only available after you compiled successfully you catkin workspace and sourced the setup.bash. The available commands are:
